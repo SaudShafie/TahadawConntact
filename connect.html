@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#FFF7E6" />
+<title>تواصل معنا · تهادوا</title>
+<meta name="description" content="تواصل مع فريق تهادوا عبر لينكدإن." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+<!-- ============================================================= -->
+<!--  عدّل الأشخاص الثلاثة هنا (الاسم، الدور، رابط لينكدإن، الصورة) -->
+<!--  - url   : رابط ملف لينكدإن الكامل                            -->
+<!--  - photo : رابط صورة أو ملف صورة بجانب هذا الملف (مثل a.jpg)  -->
+<!--            اتركه فارغًا "" لإظهار صورة الأحرف الأولى الأنيقة. -->
+<!-- ============================================================= -->
+<script>
+  const PEOPLE = [
+    { name: "سعود شافعي ",  role: "", url: "https://www.linkedin.com/in/saud-shafie-820921383?utm_source=share_via&utm_content=profile&utm_medium=member_ios", photo: "https://media.licdn.com/dms/image/v2/D4D03AQH1K2K9EtfXbA/profile-displayphoto-scale_100_100/B4DZwCApcXHEAc-/0/1769560251547?e=1783555200&v=beta&t=hqdEBMQzvOKx8cR5ZKyBN0V4jNZzYkNAT7wF92X9G4c" },
+    { name: "شهد البراك", role: "",            url: "https://www.linkedin.com/in/shahad-albarrak-6b0b111a3?utm_source=share_via&utm_content=profile&utm_medium=member_ios", photo: "" },
+    { name: "بيان الكيال", role: "",            url: "https://www.linkedin.com/in/bayan-al-kayyal-11944337b/", photo: "" }
+  ];
+
+  const PAGE = {
+    title: "لنتواصل",
+    subtitle: "اضغط أي بطاقة لفتح حساب لينكدإن."
+  };
+</script>
+
+<style>
+  :root {
+    --bg-primary:    #FFF7E6;
+    --bg-card:       #FFFFFF;
+    --brand-dark:    #2D3A47;
+    --accent:        #B46A72;
+    --accent-light:  #F7C8D3;
+    --sage:          #A8B58A;
+    --sky:           #A9B7C6;
+    --text-primary:  #2D3A47;
+    --text-secondary:#A9B7C6;
+    --text-muted:    #C8C0B8;
+    --border:        #F7C8D3;
+    --r-card: 24px;
+    --r-input: 12px;
+    --r-badge: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body { min-height: 100%; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    direction: rtl;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: calc(env(safe-area-inset-top) + 40px) 22px
+             calc(env(safe-area-inset-bottom) + 36px);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 { font-family: 'Amiri', serif; font-weight: 700; line-height: 1.2; }
+
+  /* ---------- soft brand background accents ---------- */
+  .bg-deco { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .bg-deco span { position: absolute; border-radius: 50%; opacity: .5; filter: blur(60px); }
+  .bg-deco .b1 { width: 320px; height: 320px; background: var(--accent-light); top: -120px; right: -90px; animation: drift 16s ease-in-out infinite; }
+  .bg-deco .b2 { width: 260px; height: 260px; background: rgba(168,181,138,.35); bottom: -110px; left: -80px; animation: drift 20s ease-in-out infinite reverse; }
+  .bg-deco .b3 { width: 200px; height: 200px; background: rgba(169,183,198,.4); top: 38%; left: -70px; animation: drift 24s ease-in-out infinite; }
+  @keyframes drift {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50%     { transform: translate(18px, 24px) scale(1.08); }
+  }
+
+  /* ---------- header ---------- */
+  header {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; margin-bottom: 34px;
+    animation: rise .7s cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  .brand { display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .brand .logo-img { height: 104px; width: auto; display: block; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px; border-radius: var(--r-badge);
+    font-size: 12.5px; font-weight: 500;
+    background: var(--accent-light); color: var(--accent);
+    border: 0.5px solid rgba(180,106,114,.18);
+    margin-bottom: 16px;
+  }
+  .badge .li-ico { width: 15px; height: 15px; display: block; }
+  .badge .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(180,106,114,.18);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+
+  h1.title { font-size: clamp(32px, 9vw, 44px); color: var(--text-primary); }
+  header p { margin-top: 12px; color: var(--text-secondary); font-size: 15px; max-width: 320px; margin-inline: auto; line-height: 1.7; }
+
+  /* ---------- cards ---------- */
+  .cards { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 14px; }
+
+  .card {
+    --glow: var(--accent);
+    position: relative;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 16px;
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-card);
+    text-decoration: none; color: inherit;
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s, background .3s;
+    animation: rise .7s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .card:hover, .card:active {
+    transform: translateY(-3px);
+    border-color: var(--glow);
+    background: rgba(247,200,211,.10);
+  }
+  .card:nth-child(1) { --glow: var(--accent); animation-delay: .12s; }
+  .card:nth-child(2) { --glow: var(--sage);   animation-delay: .24s; }
+  .card:nth-child(3) { --glow: var(--sky);    animation-delay: .36s; }
+
+  /* identity group (right) */
+  .who { display: flex; align-items: center; gap: 13px; min-width: 0; }
+
+  .avatar {
+    flex: 0 0 auto;
+    width: 56px; height: 56px; border-radius: 50%;
+    object-fit: cover; overflow: hidden;
+    display: grid; place-items: center;
+    font-family: 'Amiri', serif; font-weight: 700; font-size: 21px;
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+  .card:nth-child(2) .avatar { color: #6f7d4f; background: rgba(168,181,138,.25); }
+  .card:nth-child(3) .avatar { color: #5d6b7a; background: rgba(169,183,198,.30); }
+  img.avatar { color: transparent; }
+
+  .info { min-width: 0; }
+  .info .name { font-family: 'Amiri', serif; font-weight: 700; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .info .role { margin-top: 3px; font-size: 12.5px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* open pill (left) */
+  .open {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 12px; border-radius: var(--r-input);
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border);
+    color: var(--accent);
+    font-size: 12.5px; font-weight: 500;
+    transition: background .3s, color .3s, border-color .3s;
+  }
+  .card:nth-child(2) .open { color: #6f7d4f; }
+  .card:nth-child(3) .open { color: #5d6b7a; }
+  .open .li-ico, .open .chev { display: inline-flex; }
+  .open .li-ico svg { width: 15px; height: 15px; }
+  .open .chev svg { width: 15px; height: 15px; transform: scaleX(-1); opacity: .7; }
+  .card:hover .open, .card:active .open {
+    background: var(--glow); color: #fff; border-color: var(--glow);
+  }
+
+  /* ---------- footer ---------- */
+  footer { margin-top: 38px; font-size: 12.5px; color: var(--text-secondary); text-align: center; }
+  footer .mini-logo { font-family: 'Amiri', serif; font-weight: 700; color: var(--accent); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-deco"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+  <header>
+    <div class="brand">
+      <img class="logo-img" src="logo.png" alt="تهادوا" />
+    </div>
+
+    <span class="badge">
+      <svg class="li-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7.5 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.53 1.72-2.53 3.49V23h-4V8z"/></svg>
+      <span>لينكدإن</span>
+      <span class="dot"></span>
+    </span>
+    <h1 class="title" id="page-title">لنتواصل</h1>
+    <p id="page-subtitle">اضغط أي بطاقة لفتح حساب لينكدإن.</p>
+  </header>
+
+  <main class="cards" id="cards"></main>
+
+  <footer>صُنع بعناية · تواصل معنا عبر <span class="mini-logo">تهادوا</span></footer>
+
+  <script>
+    const LINKEDIN_SVG =
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7.5 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.6c0-1.57-.03-3.6-2.2-3.6-2.2 0-2.53 1.72-2.53 3.49V23h-4V8z"/></svg>';
+    const ARROW_SVG =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+    function initials(name) {
+      return name.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("");
+    }
+
+    document.getElementById("page-title").textContent = PAGE.title;
+    document.getElementById("page-subtitle").textContent = PAGE.subtitle;
+    document.title = PAGE.title + " · تهادوا";
+
+    const container = document.getElementById("cards");
+
+    PEOPLE.forEach(p => {
+      const a = document.createElement("a");
+      a.className = "card";
+      a.href = p.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.setAttribute("aria-label", "فتح حساب " + p.name + " على لينكدإن");
+
+      const avatar = p.photo
+        ? '<img class="avatar" src="' + p.photo + '" alt="' + p.name + '" ' +
+          'onerror="this.outerHTML=\'<div class=&quot;avatar&quot;>' + initials(p.name) + '</div>\'">'
+        : '<div class="avatar">' + initials(p.name) + '</div>';
+
+      a.innerHTML =
+        '<div class="who">' +
+          avatar +
+          '<div class="info">' +
+            '<div class="name">' + p.name + '</div>' +
+            '<div class="role">' + p.role + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<span class="open">' +
+          '<span class="li-ico">' + LINKEDIN_SVG + '</span>' +
+          '<span>عرض الملف</span>' +
+          '<span class="chev">' + ARROW_SVG + '</span>' +
+        '</span>';
+
+      container.appendChild(a);
+    });
+  </script>
+</body>
+</html>
